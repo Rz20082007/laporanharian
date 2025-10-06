@@ -1,0 +1,195 @@
+/* Import Google Font - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    /* Latar belakang gradasi gelap yang lebih tenang */
+    background: linear-gradient(135deg, #0a0a0a, #121212);
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Efek grid yang lebih halus */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23666666' fill-opacity='0.1' fill-rule='evenodd'%3E%3Cpath d='M0 0h3v3H0V0zm3 3h3v3H3V3z'/%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    padding: 40px;
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+    z-index: 1;
+}
+
+.container:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
+}
+
+h1 {
+    /* Warna judul yang lebih konsisten dengan gradasi tombol */
+    background: linear-gradient(90deg, #00f0ff, #f720cf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+    font-size: 2.8em;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.3), 0 0 10px rgba(247, 32, 207, 0.3);
+}
+
+p {
+    color: #b0b0b0;
+    margin-bottom: 35px;
+    font-size: 1.1em;
+    line-height: 1.7;
+    font-weight: 300;
+}
+
+#linkInput {
+    width: 100%;
+    height: 300px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    font-size: 1.05em;
+    color: #f0f0f0;
+    resize: vertical;
+    box-sizing: border-box;
+    margin-bottom: 25px;
+    transition: all 0.4s ease;
+    /* Warna kursor yang lebih sejuk */
+    caret-color: #00f0ff;
+}
+
+#linkInput::placeholder {
+    color: #a0a0a0;
+    opacity: 0.7;
+}
+
+#linkInput:focus {
+    border-color: #00f0ff;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
+    background: rgba(255, 255, 255, 0.15);
+    outline: none;
+}
+button {
+    /* Gradasi tombol yang lebih menarik dan teratur */
+    background: linear-gradient(45deg, #00f0ff, #f720cf);
+    color: white;
+    padding: 16px 35px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: 600;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 240, 255, 0.3);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+button:hover {
+    /* Efek hover yang lebih halus */
+    background: linear-gradient(45deg, #f720cf, #00f0ff);
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 240, 255, 0.5);
+}
+
+button:active {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 4px 15px rgba(0, 240, 255, 0.2);
+}
+
+#downloadBtn {
+    /* Warna gradasi yang konsisten dan menarik */
+    background: linear-gradient(45deg, #f720cf, #ff0077);
+    box-shadow: 0 6px 20px rgba(247, 32, 207, 0.3);
+}
+
+#downloadBtn:hover {
+    background: linear-gradient(45deg, #ff0077, #f720cf);
+    box-shadow: 0 10px 30px rgba(247, 32, 207, 0.5);
+}
+
+#outputContainer {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 30px;
+        max-width: 95%;
+        border-radius: 15px;
+    }
+    h1 {
+        font-size: 2.2em;
+    }
+    p {
+        font-size: 1em;
+    }
+    #linkInput {
+        height: 250px;
+        padding: 15px;
+        font-size: 0.95em;
+    }
+    button {
+        padding: 14px 25px;
+        font-size: 1.05em;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 25px;
+        border-radius: 12px;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    p {
+        font-size: 0.9em;
+        margin-bottom: 25px;
+    }
+    #linkInput {
+        height: 200px;
+        padding: 12px;
+        font-size: 0.9em;
+    }
+    button {
+        padding: 12px 20px;
+        font-size: 0.95em;
+    }
+}
